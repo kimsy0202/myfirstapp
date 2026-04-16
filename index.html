@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | 미래를 경험하세요</title>
+    <meta name="description" content="Antigravity는 당신의 비즈니스를 위한 혁신적인 플랫폼입니다.">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .hero-section {
+            text-align: center;
+            max-width: 800px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #6366f1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                padding: 0 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-section">
+        <h1 class="hero-title">Beyond the Gravity,<br>Antigravity Project</h1>
+        <p class="hero-description">
+            전혀 새로운 차원의 사용자 경험을 만나보세요.<br>
+            안전하고 직관적인 인터페이스로 당신의 업무 효율을 극대화합니다.
+        </p>
+        <div class="cta-group">
+            <button onclick="goToLogin()" class="cta-btn btn-primary">로그인하기</button>
+            <button onclick="goToSignup()" class="cta-btn btn-secondary">회원가입</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

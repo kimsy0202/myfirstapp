@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 | Antigravity</title>
+    <meta name="description" content="Antigravity 계정을 만들고 혁신적인 서비스를 경험해보세요.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="container">
+        <main class="auth-card">
+            <header class="auth-header">
+                <h1>Create Account</h1>
+                <p>지금 바로 시작하여 모든 혜택을 누리세요</p>
+            </header>
+
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="name">이름</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="name" placeholder="홍길동" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">이메일 주소</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">비밀번호</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">비밀번호 확인</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" style="margin-bottom: 1.5rem;">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms" style="font-size: 0.85rem;">이용약관 및 개인정보 처리방침에 동의합니다.</label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="signupBtn">계정 생성하기</button>
+
+                <div class="divider">
+                    <span>간편 회원가입</span>
+                </div>
+
+                <div class="social-icons">
+                    <button type="button" class="social-btn" title="Google로 시작하기">
+                        <i class='bx bxl-google' style='color:#ea4335; font-size: 1.5rem;'></i>
+                    </button>
+                    <button type="button" class="social-btn" title="Github로 시작하기">
+                        <i class='bx bxl-github' style='color:#f8fafc; font-size: 1.5rem;'></i>
+                    </button>
+                </div>
+            </form>
+
+            <footer class="auth-footer">
+                이미 계정이 있으신가요? <a href="login.html">로그인</a>
+            </footer>
+
+            <p class="terms">
+                계정을 생성함으로써 서비스의 약관 및 정책에 동의하게 됩니다.
+            </p>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
