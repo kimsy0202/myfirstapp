@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanflex - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-black: #141414;
+            --netflix-dark-gray: #181818;
+        }
+
+        body {
+            background-color: var(--netflix-black);
+            color: #fff;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            transition: background-color 0.3s;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, rgba(0,0,0,0));
+        }
+
+        .nav.scrolled {
+            background-color: var(--netflix-black);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--netflix-red);
+            text-decoration: none;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b3b3b3;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-right i {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .user-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logout-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            width: 120px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .user-dropdown:hover .logout-menu {
+            display: block;
+        }
+        
+        .logout-menu button {
+            background: none;
+            border: none;
+            color: white;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            width: 100%;
+            background: linear-gradient(to top, var(--netflix-black) 0%, transparent 100%),
+                        url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+            margin-bottom: 20px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-info {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            max-width: 500px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s;
+        }
+
+        .btn-play {
+            background-color: white;
+            color: black;
+        }
+
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.7;
+        }
+
+        /* Lists */
+        .list-container {
+            padding: 0 4%;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .row {
+            margin-bottom: 40px;
+        }
+
+        .row-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .row-posters {
+            display: flex;
+            gap: 10px;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+
+        .row-posters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .poster {
+            width: 250px;
+            cursor: pointer;
+            transition: transform 0.4s;
+            border-radius: 4px;
+        }
+
+        .poster:hover {
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        .poster-large {
+            width: 200px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-info { font-size: 1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo">Hanflex</a>
+            <ul class="nav-links">
+                <li><a href="#">홈</a></li>
+                <li><a href="#">TV 프로그램</a></li>
+                <li><a href="#">영화</a></li>
+                <li><a href="#">NEW & 인기 콘텐츠</a></li>
+                <li><a href="#">내가 찜한 콘텐츠</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <i class='bx bx-search'></i>
+            <i class='bx bx-bell'></i>
+            <div class="user-dropdown">
+                <div class="avatar" id="userInitial">U</div>
+                <div class="logout-menu">
+                    <button onclick="handleLogout()">로그아웃</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">인터스텔라</h1>
+            <p class="hero-info">인류의 미래를 구하기 위해 태양계를 벗어나 다른 은하계를 찾아 떠나는 탐사대. 그들이 마주하는 경이로운 우주와 시간의 신비.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-play"><i class='bx bx-play'></i> 재생</button>
+                <button class="btn btn-info"><i class='bx bx-info-circle'></i> 상세 정보</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="list-container">
+        <div class="row">
+            <h2 class="row-title">지금 뜨는 콘텐츠</h2>
+            <div class="row-posters">
+                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1542204172-3f2413e1c64d?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=400" alt="movie" class="poster">
+            </div>
+        </div>
+
+        <div class="row">
+            <h2 class="row-title">Hanflex 오리지널</h2>
+            <div class="row-posters">
+                <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1616530940355-351fabd9524b?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1460881680858-30d872d5b530?q=80&w=400" alt="movie" class="poster">
+                <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400" alt="movie" class="poster">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 사용자 정보 로드
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('userInitial').innerText = loggedInUser.name.charAt(0);
+        });
+
+        function handleLogout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

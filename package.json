@@ -1,5 +1,5 @@
 {
-  "name": "myfirstapp",
+  "name": "myFirstApp",
   "version": "1.0.0",
   "description": "Professional Login and Signup system with LocalStorage",
   "main": "index.html",

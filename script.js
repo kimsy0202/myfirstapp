@@ -51,7 +51,7 @@ function handleLogin(event) {
         // 로그인 성공 시 로그인한 유저 정보를 따로 저장 (세션 대용)
         localStorage.setItem('loggedInUser', JSON.stringify(user));
         alert(`${user.name}님, 환영합니다!`);
-        window.location.href = 'dashboard.html';
+        window.location.href = 'hanflex.html';
     } else {
         alert('이메일 또는 비밀번호가 일치하지 않습니다.');
     }
